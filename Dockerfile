@@ -37,9 +37,14 @@ COPY . .
 # Precompile bootsnap code for faster boot times
 RUN bundle exec bootsnap precompile app/ lib/
 
+<<<<<<< HEAD
 # Precompile assets in build stage with safe DB env defaults.
 RUN SECRET_KEY_BASE_DUMMY=1 DATABASE_HOST=db DATABASE_USER=postgres DATABASE_PASSWORD=postgres ./bin/rails assets:precompile
 
+=======
+# Precompiling assets for production without requiring secret RAILS_MASTER_KEY
+RUN SECRET_KEY_BASE_DUMMY=1 DATABASE_USER=dummy DATABASE_PASSWORD=dummy ./bin/rails assets:precompile
+>>>>>>> vps/producao
 
 # Final stage for app image
 FROM base
