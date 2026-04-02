@@ -36,9 +36,11 @@ services:
       DATABASE_PASSWORD: ${DATABASE_PASSWORD}
       REDIS_URL: redis://redis:6379/0
       SECRET_KEY_BASE: ${SECRET_KEY_BASE}
-      #RAILS_MASTER_KEY: ${RAILS_MASTER_KEY} # Se vocês usarem credentials
-      USP_USER: ${USP_USER}
-      USP_SECRET_KEY: ${USP_SECRET_KEY}
+      RAILS_MASTER_KEY: ${RAILS_MASTER_KEY}
+      ICB_OAUTH: ${ICB_OAUTH}
+      SECRET_OAUTH: ${SECRET_OAUTH}
+      CALLBACK_ID: ${CALLBACK_ID}
+      USP_ADMIN_LOGINS: ${USP_ADMIN_LOGINS}
       # RAILS_SERVE_STATIC_FILES: "true" # Descomente se as imagens não carregarem
 
   sidekiq:
@@ -49,17 +51,19 @@ services:
       - db
       - redis
     volumes:
-      - storage_data:/rails/storage
+      - ./storage:/rails/storage
     environment:
       RAILS_ENV: production
       DATABASE_HOST: db
-      DATABASE_USER: ${DB_USER}
-      DATABASE_PASSWORD: ${DB_PASSWORD}
+      DATABASE_USER: ${DATABASE_USER} # Erro de digitação (DATABASSE_USER) corrigido
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD}
       REDIS_URL: redis://redis:6379/0
       SECRET_KEY_BASE: ${SECRET_KEY_BASE}
       RAILS_MASTER_KEY: ${RAILS_MASTER_KEY}
-      USP_USER: ${USP_USER}
-      USP_SECRET_KEY: ${USP_SECRET_KEY}
+      ICB_OAUTH: ${ICB_OAUTH}
+      SECRET_OAUTH: ${SECRET_OAUTH}
+      CALLBACK_ID: ${CALLBACK_ID}
+      USP_ADMIN_LOGINS: ${USP_ADMIN_LOGINS}
 
 volumes:
   postgres_data:
